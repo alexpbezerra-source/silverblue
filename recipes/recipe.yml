@@ -16,14 +16,14 @@ modules:
     files:
       - source: system
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
-  - type: bling
-    install:
-        - rpmfusion # Installs RPM Fusion free, nonfree, and tainted repositories
 
   - type: script
     snippets:
       # 1. Ensure /var/opt or appropriate directory symlinks exist to prevent cpio errors
       - mkdir -p /var/opt
+
+      - dnf config-manager addrepo --id=mozilla --set=baseurl=https://packages.mozilla.org/rpm/firefox --set=gpgkey=https://packages.mozilla.org/rpm/firefox/signing-key.gpg --set=gpgcheck=1 --set=repo_gpgcheck=0 --set=priority=10
+      - dnf makecache --refresh
 
       - |
         cat << 'EOF' > /etc/yum.repos.d/google-chrome.repo
@@ -51,15 +51,8 @@ modules:
 
     remove:
       packages:
-        - libavdevice-free
-        - libavcodec-free
-        - libavfilter-free
-        - libavformat-free
-        - libavutil-free
-        - libpostproc-free
-        - libswresample-free
-        - libswscale-free
-        - ffmpeg-free
+        - firefox
+        - firefox-langpacks
 
     
     install:
@@ -69,9 +62,10 @@ modules:
         - google-chrome-stable
         - distrobox
         - gnome-tweaks
-        - ffmpeg
         - btop
         - gnome-extensions-app
+        - firefox
+        - firefox-l10n-pt-BR
   
   
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
