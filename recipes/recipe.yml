@@ -68,6 +68,7 @@ modules:
         - firefox-l10n-pt-BR
         - simple-scan
         - gnome-boxes
+        - vlc
         
   
   
