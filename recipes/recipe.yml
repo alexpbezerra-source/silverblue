@@ -66,6 +66,9 @@ modules:
         - gnome-extensions-app
         - firefox
         - firefox-l10n-pt-BR
+        - simple-scan
+        - gnome-boxes
+        
   
   
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
