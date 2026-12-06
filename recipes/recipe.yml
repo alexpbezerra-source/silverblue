@@ -53,6 +53,7 @@ modules:
       packages:
         - firefox
         - firefox-langpacks
+        - nvtop
 
     
     install:
@@ -69,6 +70,7 @@ modules:
         - simple-scan
         - gnome-boxes
         - vlc
+        - vkBasalt
         
   
   
