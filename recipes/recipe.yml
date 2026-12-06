@@ -71,6 +71,7 @@ modules:
         - gnome-boxes
         - vlc
         - vkBasalt
+        - openssl3-libs
         
   
   
